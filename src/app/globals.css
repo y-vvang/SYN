@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+* {
+    box-sizing: border-box;
+    touch-action: pan-x pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+}
+
+:root {
+    --background-image: url("/bg.png");
+    --font-default-sans: sans-serif;
+    --font-default-serif: serif;
+    --font-default-mono: monospace;
+}
+
+@theme inline {
+    --background-image-default: var(--background-image);
+    --font-sans: var(--font-default-sans);
+    --font-serif: var(--font-default-serif);
+    --font-mono: var(--font-default-mono);
+}
+
+body {
+    background-image: var(--background-image);
+    font-family: var(--font-default-sans);
+}
+
+.link {
+    color: #0E90D2;
+    cursor: pointer;
+}
+
+    .link:hover {
+        filter: brightness(0.75);
+    }
+
+    .link:disabled {
+        cursor: auto;
+        color: #BFBFBF;
+    }
+
+        .link:disabled:hover {
+            filter: unset;
+        }
+
+.btn {
+    background-color: #FFFFFF;
+    min-width: 1.5em;
+    min-height: 1.5em;
+    padding: 1px 2px;
+    border: 1px solid #BFBFBF;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+    .btn:not(:disabled):hover {
+        border-color: #3498DB;
+    }
+
+    .btn:disabled {
+        filter: brightness(0.95);
+        cursor: auto;
+    }
